@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Food World</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color:#fff8f0; margin:0; padding:0; text-align:center; }
+    .gallery img { margin:10px; width:220px; height:160px; cursor:pointer; transition: transform 0.3s; }
+    .gallery img:hover { transform: scale(1.1); }
+    marquee img { margin: 0 10px; width:200px; height:150px; }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to Food World</h1>
+  <p>Click on a dish to see its recipe and video in a new tab!</p>
+
+  <!-- Animated Slideshow -->
+  <marquee behavior="scroll" direction="left" scrollamount="8">
+    <img src="https://th.bing.com/th/id/OIP.Sgcgm9RNo_Nw4OI6gtChygHaFj?w=245&h=184" alt="Spaghetti">
+    <img src="https://i.pinimg.com/originals/98/ed/25/98ed2555ad13106540a1a7c8c47abd58.jpg" alt="Pancakes">
+    <img src="https://myfoodstory.com/wp-content/uploads/2021/10/Paneer-Butter-Masala-1-2.jpg" alt="Paneer">
+    <img src="https://wallpaperaccess.com/full/2004521.jpg" alt="Burger">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg" alt="Pizza">
+  </marquee>
+
+  <hr>
+
+  <!-- Horizontal Image Gallery -->
+  <div class="gallery">
+    <img src="https://th.bing.com/th/id/OIP.Sgcgm9RNo_Nw4OI6gtChygHaFj?w=245&h=184" alt="Spaghetti" onclick="openRecipe('spaghetti')">
+    <img src="https://i.pinimg.com/originals/98/ed/25/98ed2555ad13106540a1a7c8c47abd58.jpg" alt="Pancakes" onclick="openRecipe('pancakes')">
+    <img src="https://myfoodstory.com/wp-content/uploads/2021/10/Paneer-Butter-Masala-1-2.jpg" alt="Paneer" onclick="openRecipe('paneer')">
+    <img src="https://wallpaperaccess.com/full/2004521.jpg" alt="Burger" onclick="openRecipe('burger')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg" alt="Pizza" onclick="openRecipe('pizza')">
+  </div>
+
+  <hr>
+
+  <script>
+    function openRecipe(dish) {
+      let content = '';
+      if(dish === 'spaghetti') {
+        content = `
+          <h1> Spaghetti Bolognese</h1>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/I47pr0bCijk" frameborder="0" allowfullscreen></iframe>
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>200g spaghetti</li>
+            <li>Minced meat or soy granules</li>
+            <li>Onion, garlic, tomato sauce</li>
+            <li>Olive oil, salt, pepper, cheese</li>
+          </ul>
+          <h3>Steps:</h3>
+          <ol>
+            <li>Boil spaghetti in salted water.</li>
+            <li>Cook minced meat with onion, garlic, and tomato sauce.</li>
+            <li>Mix with spaghetti and simmer for 15 minutes.</li>
+            <li>Serve hot with cheese on top.</li>
+          </ol>`;
+      } else if(dish === 'pancakes') {
+        content = `
+          <h1> Pancakes</h1>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/NCMKedZvnyI" frameborder="0" allowfullscreen></iframe>
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>1 cup flour</li>
+            <li>1 cup milk</li>
+            <li>1 egg</li>
+            <li>2 tbsp sugar, pinch of salt</li>
+          </ul>
+          <h3>Steps:</h3>
+          <ol>
+            <li>Mix all ingredients into smooth batter.</li>
+            <li>Pour batter into hot pan.</li>
+            <li>Flip when bubbles appear.</li>
+            <li>Serve with honey or syrup.</li>
+          </ol>`;
+      } else if(dish === 'paneer') {
+        content = `
+          <h1> Paneer Butter Masala</h1>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/2zSCTYPazFw" frameborder="0" allowfullscreen></iframe>
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>200g paneer cubes</li>
+            <li>Onion, garlic, ginger</li>
+            <li>Tomato puree</li>
+            <li>Butter, cream, spices</li>
+          </ul>
+          <h3>Steps:</h3>
+          <ol>
+            <li>Fry onions, garlic, and ginger.</li>
+            <li>Add tomato puree and cook with spices.</li>
+            <li>Add paneer cubes and butter.</li>
+            <li>Simmer for 10 minutes and serve hot.</li>
+          </ol>`;
+      } else if(dish === 'burger') {
+        content = `
+          <h1>🍔 Veg Burger</h1>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/6Z9Efsw4KWo" frameborder="0" allowfullscreen></iframe>
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>Veggie patty</li>
+            <li>Burger bun</li>
+            <li>Lettuce, tomato, cheese</li>
+            <li>Ketchup, mustard</li>
+          </ul>
+          <h3>Steps:</h3>
+          <ol>
+            <li>Grill veggie patty and toast the bun.</li>
+            <li>Add lettuce, tomato, and cheese.</li>
+            <li>Assemble and serve with ketchup.</li>
+          </ol>`;
+      } else if(dish === 'pizza') {
+        content = `
+          <h1>🍕 Pizza</h1>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/Ldj_0kywGjM" frameborder="0" allowfullscreen></iframe>
+          <h3>Ingredients:</h3>
+          <ul>
+            <li>Pizza base</li>
+            <li>Tomato sauce</li>
+            <li>Cheese, vegetables</li>
+            <li>Olive oil, herbs</li>
+          </ul>
+          <h3>Steps:</h3>
+          <ol>
+            <li>Spread sauce on pizza base.</li>
+            <li>Add vegetables and cheese.</li>
+            <li>Bake in oven for 10-12 minutes.</li>
+            <li>Slice and serve hot.</li>
+          </ol>`;
+      }
+
+      // Open new tab with recipe content
+      let newTab = window.open();
+      newTab.document.write(`<!DOCTYPE html><html><head><title>${dish} Recipe</title></head><body style="font-family:Arial, sans-serif; text-align:center; background-color:#fff8f0;">${content}<p><a href="" onclick="window.close()">Close</a></p></body></html>`);
+      newTab.document.close();
+    }
+  </script>
+
+</body>
+</html>
